@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Ocorrência RP</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(180deg, #020617, #0f172a);
+    color: #e5e7eb;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 700px;
+    margin: 60px auto;
+    background: rgba(2,6,23,.9);
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 0 25px rgba(56,189,248,.25);
+    border: 1px solid rgba(56,189,248,.25);
+}
+
+h1 {
+    text-align: center;
+    color: #38bdf8;
+    text-shadow: 0 0 10px rgba(56,189,248,.7);
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #7dd3fc;
+}
+
+input, textarea {
+    width: 100%;
+    background: #020617;
+    color: #fff;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+textarea {
+    height: 160px;
+    resize: none;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #020617;
+    box-shadow: 0 0 15px rgba(56,189,248,.8);
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📋 Registro RP</h1>
+
+    <label>Suspeito</label>
+    <input type="text" id="suspeito" placeholder="Nome do suspeito">
+
+    <label>ID</label>
+    <input type="text" id="id" placeholder="ID do suspeito">
+
+    <label>Prova</label>
+    <textarea id="prova" placeholder="Descreva a prova ou cole links, prints, vídeos..."></textarea>
+
+    <button onclick="enviarLogs()">📨 Enviar Registro</button>
+</div>
+
+<script>
+// 🔴 COLE AQUI O WEBHOOK DO DISCORD
+const webhookURL = "https://discord.com/api/webhooks/1468226922831151245/jy1lb4pkQqpY1wU23TC8V6PfHFKhY6bEhhWGC5gKaxknPiLb8R-7WNQmFgbLZ1BSOuFo";
+
+function enviarLogs() {
+    const suspeito = document.getElementById("suspeito").value;
+    const id = document.getElementById("id").value;
+    const prova = document.getElementById("prova").value;
+
+    if (!suspeito || !id || !prova) {
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    fetch(webhookURL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            embeds: [{
+                title: "🛡️ Novo Registro RP",
+                color: 0x38bdf8,
+                fields: [
+                    { name: "👤 Suspeito", value: suspeito, inline: false },
+                    { name: "🆔 ID", value: id, inline: false },
+                    { name: "📎 Prova", value: prova, inline: false }
+                ],
+                footer: {
+                    text: "Logs Staff RP"
+                },
+                timestamp: new Date()
+            }]
+        })
+    });
+
+    alert("Registro enviado para o Discord com sucesso!");
+
+    document.getElementById("suspeito").value = "";
+    document.getElementById("id").value = "";
+    document.getElementById("prova").value = "";
+}
+</script>
+
+</body>
+</html>
